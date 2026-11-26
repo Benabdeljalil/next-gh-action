@@ -1,0 +1,57 @@
+name: Deploy Next App
+
+permissions:
+  contents: write
+  
+on:
+  workflow_dispatch:
+
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code
+        uses: actions/checkout@v7
+      - name: Node.js version
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Install
+        uses: npm install
+      - name: Test
+        uses: npm run test
+  build:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Code
+        uses: actions/checkout@v7
+      - name: Node.js version
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Install
+        uses: npm install
+      - name: Build
+        uses: npm run build
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Code
+        uses: actions/checkout@v7
+      - name: Node.js version
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Install
+        uses: npm install
+      - name: Build 
+        run: npm run build
+      - name: Deploy
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: out 
+          branch: gh-pages
+       
