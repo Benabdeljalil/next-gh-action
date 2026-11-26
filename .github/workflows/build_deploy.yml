@@ -1,8 +1,6 @@
 name: Deploy Next App
-
 permissions:
   contents: write
-  
 on:
   workflow_dispatch:
 
