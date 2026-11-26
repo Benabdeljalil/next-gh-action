@@ -38,6 +38,6 @@ jobs:
           name: testing
       - name: Print resultat
         shell: bash
-        run:
+        run: |
           value= `cat test.txt`
           echo $value
