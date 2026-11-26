@@ -28,16 +28,18 @@ jobs:
           path: test.txt
  
   download-test:
-    name: DownloadTest
+    name: Download Test
     runs-on: ubuntu-latest
     needs: test 
     steps:
-      - name: Download
+      - name: DownloadTest
         uses: actions/download-artifact@v8
         with:
           name: testing
       - name: Print resultat
         shell: bash
         run: |
-          value= `cat test.txt`
+          value=`cat test.txt`
           echo $value
+  
+ 
